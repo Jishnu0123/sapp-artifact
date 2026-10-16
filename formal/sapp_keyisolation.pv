@@ -1,0 +1,54 @@
+(* ==========================================================================
+   sapp_keyisolation.pv
+   Per-CAN-ID key isolation (impersonation resistance) for SAPP.
+
+   This is the property that justifies dropping the in-payload source ID:
+   authentication of a CAN-ID rests on its own key, so even if the attacker
+   FULLY compromises one CAN-ID's key, it cannot forge frames for another.
+
+   Setup: two CAN-IDs A and B with independent keys K_A, K_B. We hand K_A to
+   the attacker (A is compromised). We then prove:
+     (Q1) K_B stays secret despite A's compromise
+     (Q2) B's frames remain authentic (accepted B-frames were genuinely sent
+          by B's legitimate transmitter) - i.e. holding K_A does NOT let the
+          attacker impersonate B.
+
+   Results: see formal/README.md.
+   ========================================================================== *)
+
+type key.
+fun hmac(key, bitstring): bitstring.
+
+free bus: channel.
+
+free KcidA: key [private].     (* will be leaked to the attacker below *)
+free KcidB: key [private].
+free cidA: bitstring.
+free cidB: bitstring.
+
+event SendB(bitstring, bitstring).      (* counter, signal (for CAN-ID B) *)
+event AcceptB(bitstring, bitstring).
+
+(* (Q1) B's key remains secret even though A's key is public. *)
+query attacker(KcidB).
+
+(* (Q2) B stays authentic: an accepted B-frame was genuinely sent by B. *)
+query ctr: bitstring, sig: bitstring;
+    event(AcceptB(ctr, sig)) ==> event(SendB(ctr, sig)).
+
+(* Legitimate transmitter / receiver for CAN-ID B. *)
+let transmitterB =
+    new ctr: bitstring;
+    new sig: bitstring;
+    let tag = hmac(KcidB, (cidB, ctr, sig)) in
+    event SendB(ctr, sig);
+    out(bus, (cidB, ctr, sig, tag)).
+
+let receiverB =
+    in(bus, (=cidB, ctr2: bitstring, sig2: bitstring, tag2: bitstring));
+    if tag2 = hmac(KcidB, (cidB, ctr2, sig2)) then
+        event AcceptB(ctr2, sig2).
+
+process
+    out(bus, KcidA);                     (* A is compromised: leak K_A to attacker *)
+    ( (! transmitterB) | (! receiverB) )

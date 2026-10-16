@@ -1,0 +1,165 @@
+Process 0 (that is, the initial process):
+(
+    {1}!
+    {2}new ctr: bitstring;
+    {3}new sig: bitstring;
+    {4}let tag: bitstring = hmac(Kcid,(cid,SINGLE,ctr,sig)) in
+    {5}event Send(cid,ctr,sig);
+    {6}out(bus, (cid,ctr,sig,tag))
+) | (
+    {7}!
+    {8}in(bus, (=cid,ctr2: bitstring,sig2: bitstring,tag2: bitstring));
+    {9}if (tag2 = hmac(Kcid,(cid,SINGLE,ctr2,sig2))) then
+    {12}get seen(=ctr2) in
+        0
+    else
+        {10}insert seen(ctr2);
+        {11}event Accept(cid,ctr2,sig2)
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+(
+    {1}!
+    {2}new ctr: bitstring;
+    {3}new sig: bitstring;
+    {5}event Send(cid,ctr,sig);
+    {4}let tag: bitstring = hmac(Kcid,(cid,SINGLE,ctr,sig)) in
+    {6}out(bus, (cid,ctr,sig,tag))
+) | (
+    {7}!
+    {8}in(bus, (=cid,ctr2: bitstring,sig2: bitstring,tag2: bitstring));
+    {9}if (tag2 = hmac(Kcid,(cid,SINGLE,ctr2,sig2))) then
+    {12}get seen(=ctr2) in
+        0
+    else
+        {10}insert seen(ctr2);
+        {11}event Accept(cid,ctr2,sig2)
+)
+
+-- Query not attacker(Kcid[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not attacker(Kcid[])
+RESULT not attacker(Kcid[]) is true.
+-- Query event(Accept(c,ctr_1,sig_1)) ==> event(Send(c,ctr_1,sig_1)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(Accept(c,ctr_1,sig_1)) ==> event(Send(c,ctr_1,sig_1))
+goal reachable: b-event(Send(cid[],ctr_1,sig_1)) -> event(Accept(cid[],ctr_1,sig_1))
+Abbreviations:
+ctr_1 = ctr[!1 = @sid]
+sig_1 = sig[!1 = @sid]
+RESULT event(Accept(c,ctr_1,sig_1)) ==> event(Send(c,ctr_1,sig_1)) is true.
+-- Query inj-event(Accept(c,ctr_1,sig_1)) ==> inj-event(Send(c,ctr_1,sig_1)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query inj-event(Accept(c,ctr_1,sig_1)) ==> inj-event(Send(c,ctr_1,sig_1))
+goal reachable: @sid ≠ @sid_1 && b-inj-event(Send(cid[],ctr_1,sig_1),@occ5_1) -> inj-event(Accept(cid[],ctr_1,sig_1),@occ11_1) && inj-event(Accept(cid[],ctr_1,sig_1),@occ11_2)
+Abbreviations:
+ctr_1 = ctr[!1 = @sid_2]
+sig_1 = sig[!1 = @sid_2]
+@occ11_1 = @occ11[tag2 = hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1)),sig2 = sig_1,ctr2 = ctr_1,!1 = @sid]
+@occ11_2 = @occ11[tag2 = hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1)),sig2 = sig_1,ctr2 = ctr_1,!1 = @sid_1]
+@occ5_1 = @occ5[!1 = @sid_2]
+
+Derivation:
+Abbreviations:
+ctr_1 = ctr[!1 = @sid]
+sig_1 = sig[!1 = @sid]
+@occ11_1 = @occ11[tag2 = hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1)),sig2 = sig_1,ctr2 = ctr_1,!1 = @sid_1]
+@occ11_2 = @occ11[tag2 = hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1)),sig2 = sig_1,ctr2 = ctr_1,!1 = @sid_2]
+@occ5_1 = @occ5[!1 = @sid]
+
+1. The event Send(cid[],ctr_1,sig_1) (with occurrence name @occ5_1) may be executed at {5}.
+So the message (cid[],ctr_1,sig_1,hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1))) may be sent to the attacker at output {6}.
+attacker((cid[],ctr_1,sig_1,hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1)))).
+
+2. By 1, the attacker may know (cid[],ctr_1,sig_1,hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1))).
+Using the function 4-proj-4-tuple the attacker may obtain hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1)).
+attacker(hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1))).
+
+3. By 1, the attacker may know (cid[],ctr_1,sig_1,hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1))).
+Using the function 3-proj-4-tuple the attacker may obtain sig_1.
+attacker(sig_1).
+
+4. By 1, the attacker may know (cid[],ctr_1,sig_1,hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1))).
+Using the function 2-proj-4-tuple the attacker may obtain ctr_1.
+attacker(ctr_1).
+
+5. The attacker initially knows cid[].
+attacker(cid[]).
+
+6. By 5, the attacker may know cid[].
+By 4, the attacker may know ctr_1.
+By 3, the attacker may know sig_1.
+By 2, the attacker may know hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1)).
+Using the function 4-tuple the attacker may obtain (cid[],ctr_1,sig_1,hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1))).
+attacker((cid[],ctr_1,sig_1,hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1)))).
+
+7. The message (cid[],ctr_1,sig_1,hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1))) that the attacker may have by 6 may be received at input {8}.
+So event Accept(cid[],ctr_1,sig_1) may be executed at {11} in session @sid_2.
+inj-event(Accept(cid[],ctr_1,sig_1),@occ11_2).
+
+8. By 7, inj-event(Accept(cid[],ctr_1,sig_1),@occ11_2).
+The goal is reached, represented in the following fact:
+inj-event(Accept(cid[],ctr_1,sig_1),@occ11_2).
+
+9. The message (cid[],ctr_1,sig_1,hmac(Kcid[],(cid[],SINGLE,ctr_1,sig_1))) that the attacker may have by 6 may be received at input {8}.
+So event Accept(cid[],ctr_1,sig_1) may be executed at {11} in session @sid_1.
+inj-event(Accept(cid[],ctr_1,sig_1),@occ11_1).
+
+10. By 9, inj-event(Accept(cid[],ctr_1,sig_1),@occ11_1).
+The goal is reached, represented in the following fact:
+inj-event(Accept(cid[],ctr_1,sig_1),@occ11_1).
+
+11. By 10, inj-event(Accept(cid[],ctr_1,sig_1),@occ11_1).
+By 8, inj-event(Accept(cid[],ctr_1,sig_1),@occ11_2).
+We have @occ11_1 ≠ @occ11_2.
+The goals for injectivity are reached, combined in the following fact:
+inj-event(Accept(cid[],ctr_1,sig_1),@occ11_1) && inj-event(Accept(cid[],ctr_1,sig_1),@occ11_2).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new ctr: bitstring creating ctr_2 at {2} in copy a
+
+new sig: bitstring creating sig_2 at {3} in copy a
+
+event Send(cid,ctr_2,sig_2) at {5} in copy a
+
+out(bus, (~M,~M_1,~M_2,~M_3)) with ~M = cid, ~M_1 = ctr_2, ~M_2 = sig_2, ~M_3 = hmac(Kcid,(cid,SINGLE,ctr_2,sig_2)) at {6} in copy a
+
+in(bus, (cid,~M_1,~M_2,~M_3)) with ~M_1 = ctr_2, ~M_2 = sig_2, ~M_3 = hmac(Kcid,(cid,SINGLE,ctr_2,sig_2)) at {8} in copy a_1
+
+get seen(=ctr_2): else branch taken at {12} in copy a_1
+
+in(bus, (cid,~M_1,~M_2,~M_3)) with ~M_1 = ctr_2, ~M_2 = sig_2, ~M_3 = hmac(Kcid,(cid,SINGLE,ctr_2,sig_2)) at {8} in copy a_2
+
+get seen(=ctr_2): else branch taken at {12} in copy a_2
+
+insert seen(ctr_2) at {10} in copy a_2
+
+event Accept(cid,ctr_2,sig_2) at {11} in copy a_2 (goal)
+
+insert seen(ctr_2) at {10} in copy a_1
+
+event Accept(cid,ctr_2,sig_2) at {11} in copy a_1 (goal)
+
+The event Accept(cid,ctr_2,sig_2) is executed at {11} in copy a_1.
+The event Accept(cid,ctr_2,sig_2) is executed at {11} in copy a_2.
+A trace has been found.
+RESULT inj-event(Accept(c,ctr_1,sig_1)) ==> inj-event(Send(c,ctr_1,sig_1)) is false.
+RESULT (but event(Accept(c,ctr_1,sig_1)) ==> event(Send(c,ctr_1,sig_1)) is true.)
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not attacker(Kcid[]) is true.
+
+Query event(Accept(c,ctr_1,sig_1)) ==> event(Send(c,ctr_1,sig_1)) is true.
+
+Query inj-event(Accept(c,ctr_1,sig_1)) ==> inj-event(Send(c,ctr_1,sig_1)) is false.
+
+--------------------------------------------------------------
+

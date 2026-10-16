@@ -1,0 +1,281 @@
+vehicle,can_id,name,tier,sig,counter,mac,mode,pf_exp,secoc_mac
+"Toyota (Prius 2010, PT)",0x24,KINEMATICS,CRITICAL,6,2,3,multi,24,0
+"Toyota (Prius 2010, PT)",0xa6,BRAKE,CRITICAL,2,2,4,single,32,4
+"Toyota (Prius 2010, PT)",0xaa,WHEEL_SPEEDS,CRITICAL,8,2,3,multi,24,0
+"Toyota (Prius 2010, PT)",0xb4,SPEED,NORMAL,4,2,2,single,16,2
+"Toyota (Prius 2010, PT)",0x127,GEAR_PACKET,NORMAL,4,2,2,single,16,2
+"Toyota (Prius 2010, PT)",0x1d2,PCM_CRUISE,NORMAL,5,2,2,multi,16,1
+"Toyota (Prius 2010, PT)",0x226,BRAKE_MODULE,CRITICAL,5,2,3,multi,24,1
+"Toyota (Prius 2010, PT)",0x228,ACCELEROMETER,CRITICAL,4,2,3,multi,24,2
+"Toyota (Prius 2010, PT)",0x230,BRAKE_MODULE2,CRITICAL,1,2,5,single,40,5
+"Toyota (Prius 2010, PT)",0x245,GAS_PEDAL,CRITICAL,1,2,5,single,40,5
+"Toyota (Prius 2010, PT)",0x260,STEER_TORQUE_SENSOR,CRITICAL,6,2,3,multi,24,0
+"Toyota (Prius 2010, PT)",0x262,EPS_STATUS,NORMAL,3,2,3,single,24,3
+"Toyota (Prius 2010, PT)",0x266,STEERING_IPAS,CRITICAL,6,2,3,multi,24,0
+"Toyota (Prius 2010, PT)",0x2e4,STEERING_LKA,CRITICAL,5,2,3,multi,24,1
+"Toyota (Prius 2010, PT)",0x2e6,LEAD_INFO,LOW,5,1,2,single,16,1
+"Toyota (Prius 2010, PT)",0x343,ACC_CONTROL,CRITICAL,2,2,4,single,32,4
+"Toyota (Prius 2010, PT)",0x614,STEERING_LEVERS,CRITICAL,1,2,5,single,40,5
+"Toyota (Prius 2010, PT)",0x25,STEER_ANGLE_SENSOR,CRITICAL,4,2,3,multi,24,2
+"Toyota (Prius 2010, PT)",0x1d3,PCM_CRUISE_2,NORMAL,3,2,3,single,24,3
+"Toyota (Prius 2010, PT)",0x399,PCM_CRUISE_SM,NORMAL,3,2,3,single,24,3
+"Toyota (Prius 2010, PT)",0x3b7,ESP_CONTROL,CRITICAL,1,2,5,single,40,5
+"Toyota (Prius 2010, PT)",0x412,LKAS_HUD,CRITICAL,2,2,4,single,32,4
+"Toyota (Prius 2010, PT)",0x611,UI_SEETING,LOW,1,1,6,single,48,5
+"Toyota (Prius 2010, PT)",0x620,SEATS_DOORS,LOW,2,1,5,single,40,4
+"Toyota (Prius 2010, PT)",0x1c4,POWERTRAIN,NORMAL,3,2,3,single,24,3
+Honda/Acura (ILX 2016),0x300,VEHICLE_STATE,LOW,2,1,5,single,40,4
+Honda/Acura (ILX 2016),0x301,VEHICLE_STATE2,LOW,7,1,2,multi,16,0
+Honda/Acura (ILX 2016),0x400,RADAR_DIAGNOSTIC,LOW,1,1,6,single,48,5
+Honda/Acura (ILX 2016),0x430,TRACK_0,LOW,5,1,2,single,16,1
+Honda/Acura (ILX 2016),0x431,TRACK_1,LOW,5,1,2,single,16,1
+Honda/Acura (ILX 2016),0x432,TRACK_2,LOW,5,1,2,single,16,1
+Honda/Acura (ILX 2016),0x433,TRACK_3,LOW,5,1,2,single,16,1
+Honda/Acura (ILX 2016),0x434,TRACK_4,LOW,5,1,2,single,16,1
+Honda/Acura (ILX 2016),0x435,TRACK_5,LOW,5,1,2,single,16,1
+Honda/Acura (ILX 2016),0x436,TRACK_6,LOW,5,1,2,single,16,1
+Honda/Acura (ILX 2016),0x437,TRACK_7,LOW,5,1,2,single,16,1
+Honda/Acura (ILX 2016),0x438,TRACK_8,LOW,5,1,2,single,16,1
+Honda/Acura (ILX 2016),0x439,TRACK_9,LOW,5,1,2,single,16,1
+Honda/Acura (ILX 2016),0x440,TRACK_10,LOW,5,1,2,single,16,1
+Honda/Acura (ILX 2016),0x441,TRACK_11,LOW,5,1,2,single,16,1
+Honda/Acura (ILX 2016),0x442,TRACK_12,LOW,5,1,2,single,16,1
+Honda/Acura (ILX 2016),0x443,TRACK_13,LOW,5,1,2,single,16,1
+Honda/Acura (ILX 2016),0x444,TRACK_14,LOW,5,1,2,single,16,1
+Honda/Acura (ILX 2016),0x445,TRACK_15,LOW,5,1,2,single,16,1
+Hyundai (2015 C-CAN),0x5fc,ODS13,LOW,5,1,2,single,16,1
+Hyundai (2015 C-CAN),0x5fb,ODS12,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x5fa,ODS11,LOW,5,1,2,single,16,1
+Hyundai (2015 C-CAN),0x3f9,ECS12,LOW,4,1,3,single,24,2
+Hyundai (2015 C-CAN),0x4f4,SPAS12,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x4f1,CLU11,LOW,4,1,3,single,24,2
+Hyundai (2015 C-CAN),0x5d4,TMU_GW_PE_01,LOW,1,1,6,single,48,5
+Hyundai (2015 C-CAN),0x5d3,HU_DATC_PE_00,LOW,1,1,6,single,48,5
+Hyundai (2015 C-CAN),0x5d2,HU_DATC_E_02,LOW,2,1,5,single,40,4
+Hyundai (2015 C-CAN),0x5c7,EMS21,LOW,6,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x5c0,GW_Warning_PE,LOW,3,1,4,single,32,3
+Hyundai (2015 C-CAN),0x7c0,CAL_SAS11,LOW,2,1,5,single,40,4
+Hyundai (2015 C-CAN),0x5b0,CLU12,LOW,3,1,4,single,32,3
+Hyundai (2015 C-CAN),0x2b0,SAS11,LOW,5,1,2,single,16,1
+Hyundai (2015 C-CAN),0x5a1,ACU12,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x5a0,ACU11,LOW,6,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x59d,AHLS11,LOW,1,1,6,single,48,5
+Hyundai (2015 C-CAN),0x59a,PSB11,LOW,2,1,5,single,40,4
+Hyundai (2015 C-CAN),0x394,TCS13,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x593,TPMS11,LOW,6,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x393,TCS12,LOW,4,1,3,single,24,2
+Hyundai (2015 C-CAN),0x492,EMS19,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x591,AFLS11,LOW,1,1,6,single,48,5
+Hyundai (2015 C-CAN),0x390,SPAS11,LOW,7,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x490,EPB11,LOW,7,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x18f,EMS_H12,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x58b,LCA11,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x38a,ABS11,CRITICAL,1,2,5,single,40,5
+Hyundai (2015 C-CAN),0x387,WHL_PUL11,LOW,6,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x587,TMU11,LOW,4,1,3,single,24,2
+Hyundai (2015 C-CAN),0x386,WHL_SPD11,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x586,EVP11,LOW,1,1,6,single,48,5
+Hyundai (2015 C-CAN),0x584,AAF11,LOW,6,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x384,EMS17,LOW,7,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x183,REA11,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x583,CUBIS11,LOW,1,1,6,single,48,5
+Hyundai (2015 C-CAN),0x383,FATC11,LOW,7,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x81,EMS_DCT12,LOW,4,1,3,single,24,2
+Hyundai (2015 C-CAN),0x381,MDPS11,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x380,DI_BOX13,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),EMS13:m0,EMS13:m0,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),EMS13:m1,EMS13:m1,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x80,EMS_DCT11,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x57f,HU_MON_PE_01,LOW,1,1,6,single,48,5
+Hyundai (2015 C-CAN),0x7f,CGW5,LOW,4,1,3,single,24,2
+Hyundai (2015 C-CAN),0x47f,ESP11,CRITICAL,6,2,3,multi,24,0
+Hyundai (2015 C-CAN),0x575,HU_AVM_E_00,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x573,HU_AVM_E_01,LOW,3,1,4,single,32,3
+Hyundai (2015 C-CAN),0x571,OPI11,LOW,5,1,2,single,16,1
+Hyundai (2015 C-CAN),0x271,LPI11,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x164,VSM11,LOW,4,1,3,single,24,2
+Hyundai (2015 C-CAN),0x563,PGS_HU_PE_01,LOW,5,1,2,single,16,1
+Hyundai (2015 C-CAN),0x162,TCU_DCT13,LOW,3,1,4,single,32,3
+Hyundai (2015 C-CAN),0x562,HUD11,LOW,2,1,5,single,40,4
+Hyundai (2015 C-CAN),0x260,EMS16,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x55b,AVM_HU_PE_00,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x55a,HU_AVM_PE_00,LOW,1,1,6,single,48,5
+Hyundai (2015 C-CAN),0x559,CGW4,LOW,4,1,3,single,24,2
+Hyundai (2015 C-CAN),0x557,EngFrzFrm12,LOW,7,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x556,EngFrzFrm11,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x555,FPCM11,NORMAL,2,2,4,single,32,4
+Hyundai (2015 C-CAN),0x354,LVR11,LOW,7,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x553,CGW2,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x153,TCS11,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x552,SNV11,LOW,2,1,5,single,40,4
+Hyundai (2015 C-CAN),0x251,MDPS12,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x550,IAP11,LOW,1,1,6,single,48,5
+Hyundai (2015 C-CAN),0x54c,TCU_DCT14,LOW,1,1,6,single,48,5
+Hyundai (2015 C-CAN),0x549,BAT11,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x547,EMS15,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x546,DI_BOX12,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x545,EMS14,LOW,6,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x44,DATC11,LOW,6,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x43,DATC13,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x42,DATC12,LOW,7,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x541,CGW1,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x40,DATC14,LOW,4,1,3,single,24,2
+Hyundai (2015 C-CAN),0x340,LKAS11,CRITICAL,8,2,3,multi,24,0
+Hyundai (2015 C-CAN),0x53e,LKAS12,CRITICAL,4,2,3,multi,24,2
+Hyundai (2015 C-CAN),0x53a,TMU_GW_E_01,LOW,2,1,5,single,40,4
+Hyundai (2015 C-CAN),0x436,PAS11,LOW,4,1,3,single,24,2
+Hyundai (2015 C-CAN),0x30,EMS18,LOW,6,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x52a,CLU15,LOW,5,1,2,single,16,1
+Hyundai (2015 C-CAN),0x42a,_4WD13,LOW,5,1,2,single,16,1
+Hyundai (2015 C-CAN),0x429,_4WD12,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),EMS12:m0,EMS12:m0,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),EMS12:m1,EMS12:m1,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),EMS12:m2,EMS12:m2,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),EMS12:m3,EMS12:m3,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x428,_4WD11,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x527,HU_GW_E_01,LOW,4,1,3,single,24,2
+Hyundai (2015 C-CAN),0x526,HU_GW_E_00,LOW,3,1,4,single,32,3
+Hyundai (2015 C-CAN),0x525,GW_HU_E_01,LOW,3,1,4,single,32,3
+Hyundai (2015 C-CAN),0x524,GW_HU_E_00,LOW,2,1,5,single,40,4
+Hyundai (2015 C-CAN),0x523,GW_SWRC_PE,LOW,4,1,3,single,24,2
+Hyundai (2015 C-CAN),0x522,GW_IPM_PE_1,LOW,5,1,2,single,16,1
+Hyundai (2015 C-CAN),0x421,SCC12,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x521,GW_DDM_PE,LOW,2,1,5,single,40,4
+Hyundai (2015 C-CAN),0x420,SCC11,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x520,CGW3,LOW,4,1,3,single,24,2
+Hyundai (2015 C-CAN),0x220,ESP12,CRITICAL,8,2,3,multi,24,0
+Hyundai (2015 C-CAN),0x51b,CLU16,LOW,2,1,5,single,40,4
+Hyundai (2015 C-CAN),0x316,EMS11,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x515,CLU14,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x113,TCU13,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x112,TCU12,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x111,TCU11,LOW,8,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x10,ACU13,LOW,1,1,6,single,48,5
+Hyundai (2015 C-CAN),0x410,CGW_USM1,LOW,6,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x50c,CLU13,LOW,7,1,2,multi,16,0
+Hyundai (2015 C-CAN),0x50a,SCC13,LOW,1,1,6,single,48,5
+Hyundai (2015 C-CAN),0x507,TCS15,LOW,4,1,3,single,24,2
+Hyundai (2015 C-CAN),0x502,TCU14,LOW,3,1,4,single,32,3
+Hyundai (2015 C-CAN),0x501,ECS11,LOW,3,1,4,single,32,3
+Hyundai (2015 C-CAN),0x400,CLU_CFG11,LOW,2,1,5,single,40,4
+Hyundai (2015 C-CAN),0x500,ACU14,LOW,1,1,6,single,48,5
+Hyundai (2015 C-CAN),0x200,EMS20,LOW,4,1,3,single,24,2
+"Ford (Fusion 2018, PT)",0x82,EPAS_INFO,LOW,5,1,2,single,16,1
+"Ford (Fusion 2018, PT)",0x76,Steering_Wheel_Data_CG1,CRITICAL,8,2,3,multi,24,0
+"Ford (Fusion 2018, PT)",0x83,Steering_Buttons,CRITICAL,4,2,3,multi,24,2
+"Ford (Fusion 2018, PT)",0x91,Yaw_Data,CRITICAL,6,2,3,multi,24,0
+"Ford (Fusion 2018, PT)",0x92,Accel_Data,CRITICAL,6,2,3,multi,24,0
+"Ford (Fusion 2018, PT)",0x165,Cruise_Status,NORMAL,3,2,3,single,24,3
+"Ford (Fusion 2018, PT)",0x204,EngineData_14,NORMAL,2,2,4,single,32,4
+"Ford (Fusion 2018, PT)",0x217,WheelSpeed_CG1,CRITICAL,8,2,3,multi,24,0
+"Ford (Fusion 2018, PT)",0x216,WheelData,LOW,6,1,2,multi,16,0
+"Ford (Fusion 2018, PT)",0x3b3,Doors,LOW,2,1,5,single,40,4
+"Ford (Fusion 2018, PT)",0x3c3,BCM_to_HS_Body,LOW,1,1,6,single,48,5
+"Ford (Fusion 2018, PT)",0x3ca,Lane_Keep_Assist_Control,CRITICAL,4,2,3,multi,24,2
+"Ford (Fusion 2018, PT)",0x3cc,Lane_Keep_Assist_Status,CRITICAL,1,2,5,single,40,5
+"Ford (Fusion 2018, PT)",0x3d8,Lane_Keep_Assist_Ui,CRITICAL,4,2,3,multi,24,2
+VW (MQB platform),0x122,ACC_06,CRITICAL,8,2,3,multi,24,0
+VW (MQB platform),0x117,ACC_10,CRITICAL,8,2,3,multi,24,0
+VW (MQB platform),0x130,PLA_01,LOW,8,1,2,multi,16,0
+VW (MQB platform),0x2a7,ACC_13,CRITICAL,7,2,3,multi,24,0
+VW (MQB platform),0x2a9,ACC_15,CRITICAL,4,2,3,multi,24,2
+VW (MQB platform),0x40,Airbag_01,CRITICAL,8,2,3,multi,24,0
+VW (MQB platform),0x520,Airbag_02,CRITICAL,4,2,3,multi,24,2
+VW (MQB platform),0x41,Airbag_03,CRITICAL,3,2,3,single,24,3
+VW (MQB platform),0x661,Anhaenger_01,LOW,3,1,4,single,32,3
+VW (MQB platform),0x65a,BCM_01,LOW,4,1,3,single,24,2
+VW (MQB platform),0x365,BEM_05,LOW,5,1,2,single,16,1
+VW (MQB platform),0x65c,BMS_Hybrid_01,LOW,7,1,2,multi,16,0
+VW (MQB platform),0x385,Charisma_01,LOW,8,1,2,multi,16,0
+VW (MQB platform),0x3b1,DC_Hybrid_01,LOW,6,1,2,multi,16,0
+VW (MQB platform),0x6b2,Diagnose_01,LOW,8,1,2,multi,16,0
+VW (MQB platform),0x5f0,Dimmung_01,LOW,5,1,2,single,16,1
+VW (MQB platform),0x643,Einheiten_01,LOW,3,1,4,single,32,3
+VW (MQB platform),0x104,EPB_01,LOW,7,1,2,multi,16,0
+VW (MQB platform),0x101,ESP_02,CRITICAL,8,2,3,multi,24,0
+VW (MQB platform),0x106,ESP_05,CRITICAL,8,2,3,multi,24,0
+VW (MQB platform),0x392,ESP_07,CRITICAL,8,2,3,multi,24,0
+VW (MQB platform),0x116,ESP_10,CRITICAL,8,2,3,multi,24,0
+VW (MQB platform),0xb2,ESP_19,CRITICAL,8,2,3,multi,24,0
+VW (MQB platform),0x65d,ESP_20,CRITICAL,8,2,3,multi,24,0
+VW (MQB platform),0xfd,ESP_21,CRITICAL,8,2,3,multi,24,0
+VW (MQB platform),0x3db,Gateway_72,LOW,7,1,2,multi,16,0
+VW (MQB platform),0x3dd,Gateway_74,LOW,6,1,2,multi,16,0
+VW (MQB platform),0x128,Getriebe_06,LOW,3,1,4,single,32,3
+VW (MQB platform),0xad,Getriebe_11,LOW,8,1,2,multi,16,0
+VW (MQB platform),0xae,Getriebe_12,LOW,8,1,2,multi,16,0
+VW (MQB platform),0x12d,Getriebe_13,LOW,5,1,2,single,16,1
+VW (MQB platform),0x3c8,Getriebe_14,LOW,6,1,2,multi,16,0
+VW (MQB platform),0x9e,Getriebe_Hybrid_01,LOW,6,1,2,multi,16,0
+VW (MQB platform),0x12b,GRA_ACC_01,CRITICAL,4,2,3,multi,24,2
+VW (MQB platform),0x3c0,Klemmen_Status_01,LOW,3,1,4,single,32,3
+VW (MQB platform),0x3b5,Klima_11,LOW,7,1,2,multi,16,0
+VW (MQB platform),0x659,Klimakomp_01,LOW,6,1,2,multi,16,0
+VW (MQB platform),0x17f00015,KN_Airbag_01,CRITICAL,2,2,4,single,32,4
+VW (MQB platform),0x17f0007c,KN_EMotor_01,NORMAL,2,2,4,single,32,4
+VW (MQB platform),0x17f00077,KN_Getriebe_01,LOW,2,1,5,single,40,4
+VW (MQB platform),0x17f0007b,KN_Hybrid_01,LOW,2,1,5,single,40,4
+VW (MQB platform),0x17f00076,KN_MO_01,LOW,2,1,5,single,40,4
+VW (MQB platform),0x17f0001c,KN_SAK,LOW,2,1,5,single,40,4
+VW (MQB platform),0x30b,Kombi_01,LOW,7,1,2,multi,16,0
+VW (MQB platform),0x6b7,Kombi_02,LOW,8,1,2,multi,16,0
+VW (MQB platform),0x3d6,Licht_hinten_01,LOW,7,1,2,multi,16,0
+VW (MQB platform),0x86,LWI_01,LOW,7,1,2,multi,16,0
+VW (MQB platform),0x107,Motor_04,NORMAL,7,2,2,multi,16,0
+VW (MQB platform),0x640,Motor_07,NORMAL,8,2,2,multi,16,0
+VW (MQB platform),0x647,Motor_09,NORMAL,7,2,2,multi,16,0
+VW (MQB platform),0xa7,Motor_11,NORMAL,8,2,2,multi,16,0
+VW (MQB platform),0xa8,Motor_12,NORMAL,8,2,2,multi,16,0
+VW (MQB platform),0x3be,Motor_14,NORMAL,6,2,2,multi,16,0
+VW (MQB platform),0x65f,Motor_16,NORMAL,5,2,2,multi,16,1
+VW (MQB platform),0x32c,Motor_17,NORMAL,5,2,2,multi,16,1
+VW (MQB platform),0x670,Motor_18,NORMAL,3,2,3,single,24,3
+VW (MQB platform),0x121,Motor_20,NORMAL,8,2,2,multi,16,0
+VW (MQB platform),0x3c7,Motor_26,NORMAL,7,2,2,multi,16,0
+VW (MQB platform),0x641,Motor_Code_01,NORMAL,8,2,2,multi,16,0
+VW (MQB platform),0x9d,Motor_Hybrid_01,NORMAL,7,2,2,multi,16,0
+VW (MQB platform),0x32b,Motor_Hybrid_02,NORMAL,4,2,2,single,16,2
+VW (MQB platform),0x1b000015,NMH_Airbag_01,CRITICAL,5,2,3,multi,24,1
+VW (MQB platform),0x1b00007c,NMH_EMotor_01,NORMAL,6,2,2,multi,16,0
+VW (MQB platform),0x1b000010,NMH_Gateway,LOW,7,1,2,multi,16,0
+VW (MQB platform),0x1b000077,NMH_Getriebe_01,LOW,6,1,2,multi,16,0
+VW (MQB platform),0x1b00007b,NMH_Hybrid_01,LOW,6,1,2,multi,16,0
+VW (MQB platform),0x1b000076,NMH_MO_01,LOW,6,1,2,multi,16,0
+VW (MQB platform),0x391,OBD_01,LOW,7,1,2,multi,16,0
+VW (MQB platform),0x65e,OBD_Tankgeber_01,LOW,8,1,2,multi,16,0
+VW (MQB platform),0x59d,Remotestart_FFB,LOW,3,1,4,single,32,3
+VW (MQB platform),0x3d8,RGS_VL_01,LOW,6,1,2,multi,16,0
+VW (MQB platform),0x5f8,SAK_01,LOW,1,1,6,single,48,5
+VW (MQB platform),0x521,STH_01,LOW,8,1,2,multi,16,0
+VW (MQB platform),0x494,STS_01,LOW,7,1,2,multi,16,0
+VW (MQB platform),0x585,Systeminfo_01,LOW,4,1,3,single,24,2
+VW (MQB platform),0x120,TSK_06,LOW,8,1,2,multi,16,0
+VW (MQB platform),0x31e,TSK_07,LOW,6,1,2,multi,16,0
+VW (MQB platform),0x15a,TSK_08,LOW,6,1,2,multi,16,0
+VW (MQB platform),VIN_01:m0,VIN_01:m0,LOW,7,1,2,multi,16,0
+VW (MQB platform),VIN_01:m1,VIN_01:m1,LOW,8,1,2,multi,16,0
+VW (MQB platform),VIN_01:m2,VIN_01:m2,LOW,8,1,2,multi,16,0
+VW (MQB platform),0xaf,Waehlhebel_03,LOW,4,1,3,single,24,2
+VW (MQB platform),0x394,WBA_03,LOW,5,1,2,single,16,1
+VW (MQB platform),0x642,WIV_01,LOW,8,1,2,multi,16,0
+VW (MQB platform),0x126,HCA_01,LOW,7,1,2,multi,16,0
+VW (MQB platform),0x32a,LH_EPS_01,NORMAL,6,2,2,multi,16,0
+VW (MQB platform),0x9f,LH_EPS_03,NORMAL,8,2,2,multi,16,0
+VW (MQB platform),0x11e,ESP_08,CRITICAL,6,2,3,multi,24,0
+VW (MQB platform),0x397,LDW_02,LOW,7,1,2,multi,16,0
+VW (MQB platform),0x30c,ACC_02,CRITICAL,8,2,3,multi,24,0
+VW (MQB platform),0x12e,ACC_07,CRITICAL,7,2,3,multi,24,0
+VW (MQB platform),0x108,Fahrwerk_01,LOW,2,1,5,single,40,4
+VW (MQB platform),0x2b7,RCTA_01,LOW,2,1,5,single,40,4
+VW (MQB platform),0x30f,SWA_01,LOW,8,1,2,multi,16,0
+VW (MQB platform),0x324,ACC_04,CRITICAL,8,2,3,multi,24,0
+VW (MQB platform),0x3e5,TSG_FT_02,LOW,2,1,5,single,40,4
+VW (MQB platform),0x1ab,ESP_33,CRITICAL,8,2,3,multi,24,0
+VW (MQB platform),0x1a2,ESP_15,CRITICAL,2,2,4,single,32,4
+VW (MQB platform),0x462,PSD_04,LOW,1,1,6,single,48,5
+VW (MQB platform),0x463,PSD_05,LOW,2,1,5,single,40,4
+VW (MQB platform),0x3dc,Gateway_73,LOW,4,1,3,single,24,2
+VW (MQB platform),0x3d5,Licht_Anf_01,LOW,6,1,2,multi,16,0
+VW (MQB platform),0x366,Blinkmodi_02,LOW,3,1,4,single,32,3
+VW (MQB platform),0x6b8,Kombi_03,LOW,8,1,2,multi,16,0
+VW (MQB platform),0x187,Motor_EV_01,NORMAL,8,2,2,multi,16,0

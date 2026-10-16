@@ -1,0 +1,4 @@
+# Versions used to produce the results in data/ (Python 3.10).
+cantools==42.0.3
+cryptography==49.0.0
+python-can==4.6.1

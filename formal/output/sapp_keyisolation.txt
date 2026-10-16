@@ -1,0 +1,56 @@
+Process 0 (that is, the initial process):
+{1}out(bus, KcidA);
+(
+    {2}!
+    {3}new ctr: bitstring;
+    {4}new sig: bitstring;
+    {5}let tag: bitstring = hmac(KcidB,(cidB,ctr,sig)) in
+    {6}event SendB(ctr,sig);
+    {7}out(bus, (cidB,ctr,sig,tag))
+) | (
+    {8}!
+    {9}in(bus, (=cidB,ctr2: bitstring,sig2: bitstring,tag2: bitstring));
+    {10}if (tag2 = hmac(KcidB,(cidB,ctr2,sig2))) then
+    {11}event AcceptB(ctr2,sig2)
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}out(bus, KcidA);
+(
+    {2}!
+    {3}new ctr: bitstring;
+    {4}new sig: bitstring;
+    {6}event SendB(ctr,sig);
+    {5}let tag: bitstring = hmac(KcidB,(cidB,ctr,sig)) in
+    {7}out(bus, (cidB,ctr,sig,tag))
+) | (
+    {8}!
+    {9}in(bus, (=cidB,ctr2: bitstring,sig2: bitstring,tag2: bitstring));
+    {10}if (tag2 = hmac(KcidB,(cidB,ctr2,sig2))) then
+    {11}event AcceptB(ctr2,sig2)
+)
+
+-- Query not attacker(KcidB[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not attacker(KcidB[])
+RESULT not attacker(KcidB[]) is true.
+-- Query event(AcceptB(ctr_1,sig_1)) ==> event(SendB(ctr_1,sig_1)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(AcceptB(ctr_1,sig_1)) ==> event(SendB(ctr_1,sig_1))
+goal reachable: b-event(SendB(ctr_1,sig_1)) -> event(AcceptB(ctr_1,sig_1))
+Abbreviations:
+ctr_1 = ctr[!1 = @sid]
+sig_1 = sig[!1 = @sid]
+RESULT event(AcceptB(ctr_1,sig_1)) ==> event(SendB(ctr_1,sig_1)) is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not attacker(KcidB[]) is true.
+
+Query event(AcceptB(ctr_1,sig_1)) ==> event(SendB(ctr_1,sig_1)) is true.
+
+--------------------------------------------------------------
+

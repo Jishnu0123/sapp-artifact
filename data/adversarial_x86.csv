@@ -1,0 +1,9 @@
+attack,target,tier,mode,mac_bytes,attempts,accepted,reject_pct
+Forgery,0x100,CRITICAL,single,4,100000,0,100.0
+Replay,0x100,CRITICAL,single,4,10000,0,100.0
+Modification,0x100,CRITICAL,single,4,10000,0,100.0
+Forgery,0x120,CRITICAL,multi,3,100000,0,100.0
+Replay,0x120,CRITICAL,multi,3,10000,0,100.0
+Modification,0x120,CRITICAL,multi,3,10000,0,100.0
+SourceAuth,0x100,CRITICAL,single,4,1,0,100.0
+BoundTightness_1B,0x099,LOW,single,1,500000,2025,99.595

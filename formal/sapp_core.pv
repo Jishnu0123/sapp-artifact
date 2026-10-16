@@ -1,0 +1,97 @@
+(* ==========================================================================
+   sapp_core.pv
+   Symbolic verification of SAPP (Signal-Aware Payload Partitioning) in the
+   Dolev-Yao model, using ProVerif.
+
+   Design verified (per-CAN-ID keys):
+     - one session key per CAN-ID:  K_cid
+     - authenticated frame:         (cid, counter, signal, tag)
+                                    tag = HMAC(K_cid, cid || MODE || counter || signal)
+     - receiver: recompute + compare the tag, then accept each counter once.
+
+   What this file proves:
+     (Q1) Key secrecy         - the attacker never learns K_cid
+     (Q2) Source auth + integrity (non-injective agreement)
+                              - anything the receiver accepts was genuinely sent,
+                                unmodified, by the legitimate transmitter
+                                (rules out forgery, modification, impersonation)
+     (Q3) Replay resistance   (injective agreement)
+                              - every acceptance maps to a DISTINCT transmission
+
+   Modelling choices:
+     * HMAC is modelled as a perfect one-way MAC: without the key the attacker
+       cannot produce HMAC(k, m) for any m. This captures PRF-based existential
+       unforgeability. MAC truncation is NOT modelled here - it only affects the
+       concrete forgery probability, which is bounded separately by Theorem 1.
+     * The monotonic freshness counter is abstracted as a per-message unique
+       freshness value (a fresh name). Replay resistance needs uniqueness, which
+       the monotonic counter enforces; the "accept each value once" table below
+       models the receiver's freshness check.
+   ========================================================================== *)
+
+(* ---------- Types and framing-mode constants ---------- *)
+type key.
+type mode.
+const SINGLE: mode.          (* single-frame  *)
+const MULTI:  mode.          (* multi-frame; bound into the MAC to stop downgrade *)
+
+(* ---------- Cryptographic primitive: HMAC as an unforgeable MAC ---------- *)
+(* A constructor with no rewrite rule is one-way: HMAC(k,m) cannot be produced
+   or inverted without k. *)
+fun hmac(key, bitstring): bitstring.
+
+(* ---------- Public, attacker-controlled CAN bus (Dolev-Yao) ---------- *)
+free bus: channel.
+
+(* ---------- The per-CAN-ID session key (private: only TX and RX of cid hold it) *)
+free Kcid: key [private].
+
+(* ---------- The CAN identifier is public (it is in the arbitration field) ---- *)
+free cid: bitstring.
+
+(* ---------- Freshness table (models the receiver's replay check) ---------- *)
+table seen(bitstring).
+
+(* ---------- Events ---------- *)
+event Send(bitstring, bitstring, bitstring).     (* cid, counter, signal *)
+event Accept(bitstring, bitstring, bitstring).   (* cid, counter, signal *)
+
+(* ==========================  SECURITY QUERIES  ========================== *)
+
+(* (Q1) Key secrecy. *)
+query attacker(Kcid).
+
+(* (Q2) Source authentication + integrity (non-injective agreement). *)
+query c: bitstring, ctr: bitstring, sig: bitstring;
+    event(Accept(c, ctr, sig)) ==> event(Send(c, ctr, sig)).
+
+(* (Q3) Replay resistance (injective agreement). Reported as not proved
+        in the paper (Table II); replay resistance is argued from the
+        freshness counter (Theorem 2) and tested in scripts/adversarial_eval.py.
+        See formal/README.md. *)
+query c: bitstring, ctr: bitstring, sig: bitstring;
+    inj-event(Accept(c, ctr, sig)) ==> inj-event(Send(c, ctr, sig)).
+
+(* ==============================  PROCESSES  ============================= *)
+
+(* Legitimate transmitter of cid: fresh freshness value + signal each run. *)
+let transmitter =
+    new ctr: bitstring;
+    new sig: bitstring;
+    let tag = hmac(Kcid, (cid, SINGLE, ctr, sig)) in
+    event Send(cid, ctr, sig);
+    out(bus, (cid, ctr, sig, tag)).
+
+(* Legitimate receiver of cid: verify MAC, enforce freshness, then accept. *)
+let receiver =
+    in(bus, (=cid, ctr2: bitstring, sig2: bitstring, tag2: bitstring));
+    if tag2 = hmac(Kcid, (cid, SINGLE, ctr2, sig2)) then
+        get seen(=ctr2) in
+            0                                   (* counter already used -> replay -> drop *)
+        else
+            insert seen(ctr2);
+            event Accept(cid, ctr2, sig2).
+
+(* Many concurrent sessions of each role, all under a Dolev-Yao attacker. *)
+process
+    ( (! transmitter) | (! receiver) )

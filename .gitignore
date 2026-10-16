@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Editors / office lock files / OS
+.~lock.*#
+*~
+.DS_Store
+Thumbs.db
+
+# Local run outputs (the results reported in the paper are in data/)
+/rx_log.csv
+/rx_*.csv
+/benign_results.csv
+/adversarial_results.csv
+/dbc_layouts.csv
+/opendbc/

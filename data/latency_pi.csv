@@ -1,0 +1,8 @@
+can_id,name,mode,mac_bytes,build_us,verify_us,roundtrip_us
+0x100,WheelSpeeds,single,4,37.40,49.06,86.51
+0x110,SteeringAngle,single,3,37.40,48.96,86.41
+0x120,BrakeCmdWide,multi,3,42.86,58.70,101.72
+0x200,EngineStatus,single,2,37.29,48.96,86.30
+0x210,TransmissionW,multi,2,42.71,58.49,101.30
+0x300,BodyControl,single,2,37.29,48.70,86.09
+0x310,DiagBlobWide,multi,2,42.71,58.38,101.14

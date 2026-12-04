@@ -1,7 +1,7 @@
 # SAPP: Signal-Aware Payload Partitioning for classical CAN
 
 Artifact for the paper *"A Provable Classical CAN Authentication Scheme Using
-Signal-Aware Payload Partitioning"* (under double-blind review).
+Signal-Aware Payload Partitioning"*.
 
 SAPP adds a truncated HMAC-SHA-256 tag and a freshness counter to classical
 CAN frames. The tag length of each message is derived from its DBC signal

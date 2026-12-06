@@ -13,6 +13,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 from collections import Counter
 
+matplotlib.rcParams['pdf.fonttype'] = 42        # embed TrueType, not Type 3
+matplotlib.rcParams['ps.fonttype'] = 42
+matplotlib.rcParams['font.family'] = 'serif'
+matplotlib.rcParams['font.serif'] = ['Times New Roman', 'Nimbus Roman',
+                                     'Liberation Serif', 'DejaVu Serif']
+matplotlib.rcParams['mathtext.fontset'] = 'stix' # Times-like math (µ, $8-s$)
+
 plt.rcParams.update({'font.size': 8, 'font.family': 'serif', 'axes.linewidth': 0.6,
                      'hatch.linewidth': 0.6})
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,7 +51,7 @@ order = ['0', '1', '2', '3', '4+']
 sc = Counter(bk(r['secoc_mac']) for r in crit); sp = Counter(bk(r['mac']) for r in crit)
 x = np.arange(len(order)); w = 0.38
 fig, ax = plt.subplots(figsize=(4.4, 2.2))
-ax.bar(x - w/2, [sc.get(k, 0) for k in order], w, label='SecOC baseline',
+ax.bar(x - w/2, [sc.get(k, 0) for k in order], w, label='Unfloored baseline',
        color='#f2f2f2', edgecolor='black', linewidth=0.6, hatch='////')
 ax.bar(x + w/2, [sp.get(k, 0) for k in order], w, label='SAPP (ours)',
        color='#6f93bd', edgecolor='black', linewidth=0.6)
@@ -90,14 +97,14 @@ for v, rs in per.items():
     unauth.append(100*z/len(rs)); auth.append(100*(len(rs)-z)/len(rs))
 x = np.arange(len(names))
 fig, ax = plt.subplots(figsize=(4.6, 2.1))
-ax.bar(x, unauth, 0.55, label='no tag under SecOC', color='#f2f2f2',
+ax.bar(x, unauth, 0.55, label='no tag (unfloored baseline)', color='#f2f2f2',
        edgecolor='black', linewidth=0.6, hatch='////')
 ax.bar(x, auth, 0.55, bottom=unauth, label='tag assigned', color='#6f93bd',
        edgecolor='black', linewidth=0.6)
 for i, u in enumerate(unauth):
     ax.text(i, u/2, f'{u:.0f}%', ha='center', va='center', fontsize=6.5)
 ax.set_xticks(x); ax.set_xticklabels(names, fontsize=6.5)
-ax.set_ylabel('Share of message layouts (\\%)'); ax.set_ylim(0, 118)
+ax.set_ylabel('Share of message layouts (%)'); ax.set_ylim(0, 118)
 ax.legend(frameon=False, fontsize=7, loc='upper center', ncol=2)
 for s4 in ('top', 'right'): ax.spines[s4].set_visible(False)
 plt.tight_layout(pad=0.3); plt.savefig(out('fig_pervehicle.pdf')); plt.close()
